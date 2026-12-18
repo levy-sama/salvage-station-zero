@@ -2,7 +2,34 @@
 
 [ext_resource type="PackedScene" uid="uid://dgbpluo5jjid7" path="res://scenes/player.tscn" id="1_vjyju"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vlew8"]
+size = Vector2(16, 360)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vjyju"]
+size = Vector2(608, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_llkev"]
+size = Vector2(608, 16)
+
 [node name="RepairRoom" type="Node2D" unique_id=355929170]
 
 [node name="Player" parent="." unique_id=1775421281 instance=ExtResource("1_vjyju")]
 position = Vector2(320, 180)
+
+[node name="Wall" type="StaticBody2D" parent="." unique_id=159548050]
+
+[node name="RightWall" type="CollisionShape2D" parent="Wall" unique_id=621624962]
+position = Vector2(632, 180)
+shape = SubResource("RectangleShape2D_vlew8")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Wall" unique_id=1526131653]
+position = Vector2(8, 180)
+shape = SubResource("RectangleShape2D_vlew8")
+
+[node name="TopWall" type="CollisionShape2D" parent="Wall" unique_id=227879004]
+position = Vector2(320, 8)
+shape = SubResource("RectangleShape2D_vjyju")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Wall" unique_id=2033557704]
+position = Vector2(320, 352)
+shape = SubResource("RectangleShape2D_llkev")
