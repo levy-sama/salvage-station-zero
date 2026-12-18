@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://biuqti3b4wnt8"]
 
 [ext_resource type="PackedScene" uid="uid://dgbpluo5jjid7" path="res://scenes/player.tscn" id="1_vjyju"]
+[ext_resource type="Script" uid="uid://cad6ie6iyqjo5" path="res://scenes/battery.gd" id="2_dieyg"]
+[ext_resource type="Texture2D" uid="uid://d08ao2l82vlx5" path="res://assets/battery/battery.png" id="2_llkev"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vlew8"]
 size = Vector2(16, 360)
@@ -10,6 +12,9 @@ size = Vector2(608, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_llkev"]
 size = Vector2(608, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vlew8"]
+radius = 32.0
 
 [node name="RepairRoom" type="Node2D" unique_id=355929170]
 
@@ -33,3 +38,17 @@ shape = SubResource("RectangleShape2D_vjyju")
 [node name="BottomWall" type="CollisionShape2D" parent="Wall" unique_id=2033557704]
 position = Vector2(320, 352)
 shape = SubResource("RectangleShape2D_llkev")
+
+[node name="Battery" type="Area2D" parent="." unique_id=581077916]
+position = Vector2(160, 180)
+script = ExtResource("2_dieyg")
+
+[node name="Sprite2D" type="Sprite2D" parent="Battery" unique_id=697618441]
+texture = ExtResource("2_llkev")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Battery" unique_id=1084717523]
+shape = SubResource("CircleShape2D_vlew8")
+
+[connection signal="battery_entered_range" from="Battery" to="Player" method="_on_battery_battery_entered_range"]
+[connection signal="body_entered" from="Battery" to="Battery" method="_on_body_entered"]
+[connection signal="body_exited" from="Battery" to="Battery" method="_on_body_exited"]
