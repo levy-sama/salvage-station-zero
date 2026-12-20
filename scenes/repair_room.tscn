@@ -50,5 +50,6 @@ texture = ExtResource("2_llkev")
 shape = SubResource("CircleShape2D_vlew8")
 
 [connection signal="battery_entered_range" from="Battery" to="Player" method="_on_battery_battery_entered_range"]
+[connection signal="battery_exited_range" from="Battery" to="Player" method="_on_battery_battery_exited_range"]
 [connection signal="body_entered" from="Battery" to="Battery" method="_on_body_entered"]
 [connection signal="body_exited" from="Battery" to="Battery" method="_on_body_exited"]

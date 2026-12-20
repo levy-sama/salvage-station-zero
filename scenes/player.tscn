@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://b42w8filx3bhq" path="res://assets/player/player.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://cwljlxglx7dtc" path="res://scenes/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://d08ao2l82vlx5" path="res://assets/battery/battery.png" id="3_qhqgy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u8vuu"]
 size = Vector2(32, 44)
@@ -15,3 +16,9 @@ shape = SubResource("RectangleShape2D_u8vuu")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=484725441]
 texture = ExtResource("1_3vyb7")
+
+[node name="CarriedBatterySprite" type="Sprite2D" parent="." unique_id=929808806]
+visible = false
+position = Vector2(15, 10)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_qhqgy")

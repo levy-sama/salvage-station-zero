@@ -1,14 +1,21 @@
-extends Area2D
+class_name Battery extends Area2D
 
-signal battery_entered_range(battery: Node2D)
-
-var player_in_range: bool = false
+signal battery_entered_range(battery: Battery)
+signal battery_exited_range(battery: Battery)
 
 func _on_body_entered(body: Node2D) -> void:
-	player_in_range = true
 	battery_entered_range.emit(self)
 
 
 func _on_body_exited(body: Node2D) -> void:
-	player_in_range = false
-	battery_entered_range.emit()
+	battery_exited_range.emit(self)
+
+func pick_up() -> void:
+	self.hide()
+	monitoring=false
+
+func put_down(current_position: Vector2) -> void:
+	position=current_position
+	self.show()
+	monitoring=true
+	
